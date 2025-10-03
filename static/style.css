@@ -1,0 +1,325 @@
+/* static/style.css */
+.chat-video {
+    width: 400px;
+    height: 720px;
+    object-fit: contain;
+  }
+  
+:root {
+    --bg-color: #1e1e1e;
+    --surface-color: #2a2a2a;
+    --primary-color: #8ab4f8;
+    --primary-hover-color: #a3c5fb;
+    --danger-color: #f28b82;
+    --danger-hover-color: #f7a49e;
+    --text-color: #e8eaed;
+    --text-secondary-color: #9aa0a6;
+    --border-color: #3c4043;
+    --user-bubble-color: #3b4b64;
+    --agent-bubble-color: #403433;
+}
+
+body {
+    font-family: 'Roboto Slab', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    height: 95vh;
+    max-height: 900px;
+    background-color: var(--surface-color);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 50px;
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+
+.title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    /* CHANGED: Increased height from 28px to 40px */
+    height: 50px; 
+    opacity: 0.9;
+}
+
+header h1 {
+    font-size: 18px;
+    font-weight: 200;
+    margin: 0;
+    color: var(--text-color);
+}
+
+#status-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--bg-color);
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+#status-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+}
+
+#status-indicator.idle { background-color: #9aa0a6; }
+#status-indicator.connecting { background-color: #fdd663; animation: pulse 1.5s infinite; }
+#status-indicator.active { background-color: #81c995; }
+#status-indicator.error { background-color: var(--danger-color); }
+
+#status-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary-color);
+}
+
+main {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+.transcript-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.message-placeholder {
+    text-align: center;
+    color: var(--text-secondary-color);
+    margin-top: 40px;
+}
+
+.message {
+    display: flex;
+    max-width: 80%;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.message-content {
+    padding: 12px 18px;
+    border-radius: 18px;
+    line-height: 1.5;
+}
+
+.message.user {
+    align-self: flex-end;
+}
+.message.user .message-content {
+    background-color: var(--user-bubble-color);
+    border-bottom-right-radius: 4px;
+}
+
+.message.agent {
+    align-self: flex-start;
+}
+.message.agent .message-content {
+    background-color: var(--agent-bubble-color);
+    border-bottom-left-radius: 4px;
+}
+.message.agent .message-content.speaking {
+    animation: speaking-pulse 1.5s infinite ease-in-out;
+}
+
+.message .sender {
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.message.system .message-content {
+    width: 100%;
+    text-align: center;
+    background: none;
+    color: var(--text-secondary-color);
+    font-size: 14px
+}
+
+footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-primary { background-color: var(--primary-color); color: #202124; }
+.btn-primary:not(:disabled):hover { background-color: var(--primary-hover-color); }
+
+.btn-danger { background-color: var(--danger-color); color: #202124; }
+.btn-danger:not(:disabled):hover { background-color: var(--danger-hover-color); }
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(253, 214, 99, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(253, 214, 99, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(253, 214, 99, 0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes speaking-pulse {
+    0% { box-shadow: 0 0 0 0px rgba(138, 180, 248, 0.3); }
+    50% { box-shadow: 0 0 0 5px rgba(138, 180, 248, 0.0); }
+    100% { box-shadow: 0 0 0 0px rgba(138, 180, 248, 0.3); }
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--surface-color); }
+::-webkit-scrollbar-thumb { background: #5f6368; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #7c8186; }
+
+@media (max-width: 600px) {
+    body {
+        align-items: flex-start;
+        height: 100vh;
+    }
+    .container {
+        border-radius: 0;
+        height: 100%;
+        max-height: none;
+        border-left: none;
+        border-right: none;
+    }
+    header h1 { font-size: 18px; }
+    .btn { padding: 10px 16px; font-size: 14px; }
+    .btn svg { width: 20px; height: 20px; }
+}
+
+/* Add these new rules to static/style.css, preferably near the footer/btn styles */
+
+.hidden {
+    display: none !important;
+}
+
+#planogram-controls {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+/* A more neutral default button style */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 12px 24px;
+    border: 1px solid var(--border-color); /* Add a border for default style */
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    background-color: var(--surface-color); /* Default background */
+    color: var(--text-color);
+}
+.btn:not(:disabled):hover {
+    background-color: var(--border-color);
+}
+.btn-primary { 
+    background-color: var(--primary-color);
+    color: #202124; 
+    border-color: var(--primary-color);
+}
+.btn-primary:not(:disabled):hover { background-color: var(--primary-hover-color); }
+
+.btn-danger { 
+    background-color: var(--danger-color); 
+    color: #202124; 
+    border-color: var(--danger-color);
+}
+.btn-danger:not(:disabled):hover { background-color: var(--danger-hover-color); }
+
+
+footer {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    /* ADD THIS */
+    flex-wrap: wrap; 
+}
+
+/* This targets the container for the start/stop buttons */
+#session-controls {
+    display: flex;
+    gap: 16px;
+}
+
+.message-content img.chat-image{
+    width: auto; /* Let the width adjust naturally */
+    max-width: 280px; /* Reduced max-width for better fit */
+    height: auto; /* Maintain aspect ratio */
+    max-height: 1000px; /* Reduced max-height for better fit */
+    display: block; /* Ensures it behaves like a block element */
+    border-radius: 12px; /* Consistent with message bubble corners */
+    margin-top: 5px; /* Spacing around the media */
+    margin-bottom: 5px;
+    object-fit: contain; /* Changed to contain to show full video without cropping */
+    border: 1px solid rgba(0, 0, 0, 0.1); /* Subtle border for definition */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+}
